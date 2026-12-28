@@ -1,0 +1,22 @@
+name: feed
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  feed:
+    runs-on: ubuntu-24.04
+    container:
+      image: docker.io/library/python:3.13-slim
+    steps:
+      - name: check out this commit
+        uses: actions/checkout@v4
+      - name: schema and replacements
+        run: python3 check.py
+      - name: tests
+        run: |
+          pip install -q pytest
+          python3 -m pytest -q tests
