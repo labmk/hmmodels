@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.02.5
+
+- Find the JSON feed, schema and instructions for configuring HMC.
+
 ## 0.02.4
 
 - `CONTRIBUTING.md` says what anyone can do with the project and how a change gets in.
