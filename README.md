@@ -1,27 +1,20 @@
 # hmmodels
 
-A list of cloud AI models, what they cost, and the day a provider ends each one. It is one file,
-`models.json`, that [HMC](https://github.com/labmk/HMC) reads. HMC is a control panel for a small
-home server that installs, updates and backs up apps. A new model, a new price or a retirement is
-a change to this file, not a new HMC release.
+**A machine-readable catalogue of AI models, prices and retirement dates for HMC.**
 
-Providers do not publish end dates as a feed or an API. A retirement notice often arrives only by
-e-mail. One reviewed file serves every HMC instead of each person pasting notices by hand.
+[Download the JSON feed](https://raw.githubusercontent.com/labmk/hmmodels/main/models.json)
+or review the [hm-models/1 file format](docs/reference.md). Each entry lists supported HMC
+functions, published token prices, retirement dates and recommended replacements where known.
+Unknown values are `null`.
 
-## What you get
+## Connect the feed to HMC
 
-- Models of OpenAI, Anthropic and Gemini, each with the HMC functions it can serve.
-- Prices per million tokens, with the date each price was read.
-- The provider's end date for a model, and a recommended replacement.
-- A checker that refuses a file with a fault before HMC ever sees it.
-- Unknown values stay `null`: nothing is estimated.
+1. Open **Settings** in [HMC](https://github.com/labmk/HMC) and find **Model feed**.
+2. Enter `https://raw.githubusercontent.com/labmk/hmmodels/main/models.json` and save.
+3. Check **Needs attention** for retirement notices. Review the suggested replacement before switching apps.
 
-## Use it
-
-You need an HMC. In HMC open **Settings**, find **Model feed** and enter the address of
-`models.json` as a raw file, for example
-`https://raw.githubusercontent.com/labmk/hmmodels/main/models.json`. Leave the field empty to
-switch the feed off. HMC reads the file once a day and when you press save.
+HMC checks the feed when you save and once a day after that. Clear the field to disable updates.
+To contribute a change, [validate the catalogue](docs/development.md) before submitting it.
 
 ## Limits
 
