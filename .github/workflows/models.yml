@@ -1,0 +1,105 @@
+name: models
+# Tests the cloud models once for every HMC (measure.py) and merges the results through a pull request.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: models
+
+jobs:
+  # Holds the provider keys and may write nothing.
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      results: ${{ steps.out.outputs.results }}
+      news: ${{ steps.out.outputs.news }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: labmk/HMC
+          path: hmc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q --require-hashes -r hmc/requirements.lock
+      - name: results of an earlier run that is not merged
+        run: |
+          if git fetch -q origin test-results; then git show FETCH_HEAD:models.json > "$RUNNER_TEMP/prior.json"; fi
+      - name: test
+        env:
+          HMC: ${{ github.workspace }}/hmc
+          HMC_DATA: ${{ runner.temp }}/hmc-data
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 measure.py --prior "$RUNNER_TEMP/prior.json"
+      - id: out
+        if: always()
+        run: |
+          mkdir out
+          if ! git diff --quiet -- models.json; then cp models.json VERSION CHANGELOG.md out/; echo results=yes >> "$GITHUB_OUTPUT"; fi
+          if [ -f news.md ]; then cp news.md out/; echo news=yes >> "$GITHUB_OUTPUT"; fi
+      - if: always() && (steps.out.outputs.results || steps.out.outputs.news)
+        uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out
+
+  # Writes to the repository and holds no provider key.
+  publish:
+    needs: test
+    if: always() && (needs.test.outputs.results || needs.test.outputs.news)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: out
+          path: ${{ runner.temp }}/out
+      - name: new models without a price
+        if: needs.test.outputs.news
+        run: |
+          title="New models without a price"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/out/news.md"
+          else gh issue create --title "$title" --body-file "$RUNNER_TEMP/out/news.md"; fi
+      - name: results
+        if: needs.test.outputs.results
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c test-results
+          cp "$RUNNER_TEMP"/out/{models.json,VERSION,CHANGELOG.md} .
+          git commit -qam "Model test results, $(cat VERSION)"
+          git push -qf origin test-results       # kept when a later step fails: the next run starts from it
+          sha=$(git rev-parse HEAD)
+          n=$(gh pr list --head test-results --state open --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            gh pr create --head test-results --title "Model test results, $(cat VERSION)" --body "Written by the models workflow (measure.py)."
+          fi
+          gh workflow run ci.yml --ref test-results
+          run=
+          for _ in $(seq 30); do
+            run=$(gh run list --workflow ci.yml --commit "$sha" --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run" ] && break
+            sleep 5
+          done
+          gh run watch "$run" --exit-status --interval 10 > /dev/null
+          gh pr merge test-results --squash --delete-branch --match-head-commit "$sha"

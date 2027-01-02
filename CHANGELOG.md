@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.03.0
+
+- The models are tested once for every HMC, daily and only when something changed; results are in `tests`.
+- The cheapest model is tested first, and a stronger one only when every cheaper one failed.
+- OpenAI and Anthropic are tested. Gemini models stay in the feed without results.
+
 ## 0.02.5
 
 - Find the JSON feed, schema and instructions for configuring HMC.

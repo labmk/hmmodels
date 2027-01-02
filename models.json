@@ -1,6 +1,6 @@
 {
   "schema": "hm-models/1",
-  "version": "0.02.5",
+  "version": "0.03.0",
   "models": [
     {"provider": "openai", "id": "gpt-4.1-mini", "functions": ["text.extract", "text.label", "text.ask"],
      "price": {"in": 0.40, "out": 1.60, "currency": "USD", "as_of": "2026-11-06"},
