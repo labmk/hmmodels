@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.04.3
+
+- Model test results of 2027-01-02.
+
 ## 0.04.2
 
 - The workflow waits for the checks it started, not for the ones that need an approval.

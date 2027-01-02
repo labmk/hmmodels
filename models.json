@@ -1,6 +1,6 @@
 {
   "schema": "hm-models/1",
-  "version": "0.04.2",
+  "version": "0.04.3",
   "models": [
     {"provider": "openai", "id": "gpt-4.1-mini", "functions": ["text.extract", "text.label", "text.ask"],
      "price": {"in": 0.40, "out": 1.60, "currency": "USD", "as_of": "2026-11-06"},
@@ -105,11 +105,17 @@
     {"provider": "openai", "id": "gpt-6.1-terra", "function": "text.ask", "test": "f000dbd88f66", "score": 1.0, "jobs": 12, "unusable": 0, "tokens_in": 300.8, "tokens_out": 40.1, "seconds": 1.35, "at": "2027-01-02"},
     {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.extract", "test": "6125f327aac4", "score": 0.9875, "jobs": 8, "unusable": 0, "tokens_in": 721.5, "tokens_out": 1261.9, "seconds": 4.09, "at": "2027-01-02"},
     {"provider": "openai", "id": "gpt-6-luna", "function": "text.extract", "test": "6125f327aac4", "score": 1.0, "jobs": 8, "unusable": 0, "tokens_in": 521.5, "tokens_out": 652.0, "seconds": 4.28, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.extract@finance", "test": "b7d6bc5d9248", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 3099.7, "tokens_out": 5097.5, "seconds": 15.23, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "text.extract@finance", "test": "b7d6bc5d9248", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 2148.0, "tokens_out": 2672.0, "seconds": 14.22, "at": "2027-01-02"},
     {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.label", "test": "a89b81fe534d", "score": 1.0, "jobs": 16, "unusable": 0, "tokens_in": 202.0, "tokens_out": 20.9, "seconds": 0.47, "at": "2027-01-02"},
     {"provider": "openai", "id": "gpt-6-luna", "function": "text.label", "test": "a89b81fe534d", "score": 1.0, "jobs": 16, "unusable": 0, "tokens_in": 128.0, "tokens_out": 31.3, "seconds": 0.97, "at": "2027-01-02"},
     {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "vision.describe", "test": "01ffd1603e34", "score": 1.0, "jobs": 4, "unusable": 0, "tokens_in": 382.0, "tokens_out": 116.2, "seconds": 1.1, "at": "2027-01-02"},
     {"provider": "openai", "id": "gpt-6-luna", "function": "vision.describe", "test": "01ffd1603e34", "score": 1.0, "jobs": 4, "unusable": 0, "tokens_in": 362.0, "tokens_out": 117.0, "seconds": 1.53, "at": "2027-01-02"},
     {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "vision.extract", "test": "5011fd6b9f88", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 717.7, "tokens_out": 439.2, "seconds": 2.26, "at": "2027-01-02"},
-    {"provider": "openai", "id": "gpt-6-luna", "function": "vision.extract", "test": "5011fd6b9f88", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 634.3, "tokens_out": 233.8, "seconds": 2.23, "at": "2027-01-02"}
+    {"provider": "openai", "id": "gpt-6-luna", "function": "vision.extract", "test": "5011fd6b9f88", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 634.3, "tokens_out": 233.8, "seconds": 2.23, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-4-5-20251001", "function": "vision.extract@finance", "test": "fa446847f989", "score": 0.1818, "jobs": 4, "unusable": 0, "tokens_in": 1953.5, "tokens_out": 1176.0, "seconds": 9.5, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "vision.extract@finance", "test": "fa446847f989", "score": 0.6818, "jobs": 4, "unusable": 0, "tokens_in": 2305.0, "tokens_out": 2023.5, "seconds": 7.5, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-sonnet-5-6", "function": "vision.extract@finance", "test": "fa446847f989", "score": 1.0, "jobs": 4, "unusable": 0, "tokens_in": 2305.0, "tokens_out": 1217.5, "seconds": 6.3, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "vision.extract@finance", "test": "fa446847f989", "score": 0.9667, "jobs": 4, "unusable": 0, "tokens_in": 1973.0, "tokens_out": 1696.2, "seconds": 9.61, "at": "2027-01-02"}
   ]
 }
