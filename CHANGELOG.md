@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.03.1
+
+- Model test results of 2027-01-02.
+
 ## 0.03.0
 
 - The models are tested once for every HMC, daily and only when something changed; results are in `tests`.
