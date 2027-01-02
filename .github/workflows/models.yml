@@ -97,17 +97,11 @@ jobs:
           gh workflow run ci.yml --ref test-results
           run=
           for _ in $(seq 30); do
-            run=$(gh run list --workflow ci.yml --commit "$sha" --json databaseId --jq '.[0].databaseId // empty')
+            # the run started above: the pull request's own one waits for a person's approval
+            run=$(gh run list --workflow ci.yml --commit "$sha" --event workflow_dispatch --json databaseId --jq '.[0].databaseId // empty')
             [ -n "$run" ] && break
             sleep 5
           done
           [ -n "$run" ] || { echo "no checks started for $sha"; exit 1; }
-          state=
-          for _ in $(seq 60); do        # gh run watch left with an error while the checks were still running
-            state=$(gh run view "$run" --json status,conclusion --jq '.status + " " + (.conclusion // "")')
-            [ "${state%% *}" = completed ] && break
-            sleep 10
-          done
-          echo "checks: $state"
-          [ "$state" = "completed success" ]
+          gh run watch "$run" --exit-status --interval 10 > /dev/null
           gh pr merge test-results --squash --delete-branch --match-head-commit "$sha"
