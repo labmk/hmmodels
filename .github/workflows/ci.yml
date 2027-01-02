@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:       # models.yml: a pull request opened by a workflow starts no checks of its own
 permissions:
   contents: read
 

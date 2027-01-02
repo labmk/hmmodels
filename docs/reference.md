@@ -1,7 +1,7 @@
 # Reference: models.json
 
 The file has the schema name `hm-models/1`. It holds `schema`, `version` (equal to the number in
-`VERSION`) and `models`, a list. Each model has all seven keys:
+`VERSION`), `models`, a list, and `tests`, a list that may be missing. Each model has all seven keys:
 
 | Key | Value |
 |---|---|
@@ -21,8 +21,25 @@ The file has the schema name `hm-models/1`. It holds `schema`, `version` (equal 
   page), never estimated.
 - A `replacement` needs a `retires_on`. A model is listed once per provider.
 
+## tests
+
+Each row is the result of one model for one function, with all eleven keys:
+
+| Key | Value |
+|---|---|
+| `provider`, `id`, `function` | a model of this file and one of its functions |
+| `test` | the version of the test; results of different versions are not comparable |
+| `score` | the share of facts right, 0 to 1 |
+| `jobs`, `unusable` | answers asked for, and answers that could not be used |
+| `tokens_in`, `tokens_out`, `seconds` | the mean per job |
+| `at` | the day of the test |
+
+A model passes with a score of at least 0.95 and no unusable answer. A model without a row was not
+needed (a cheaper one of its provider passes), could not be reached, or has no price.
+
 ## What HMC does with the file
 
 - It adds models the catalogue lacks, with the feed's functions and price.
 - It updates a price only when the feed's `as_of` is newer than the one HMC holds.
 - It records each `retires_on` as a pasted notice would.
+- It replaces the cloud test results it holds with `tests` and recommends the cheapest model that passes.

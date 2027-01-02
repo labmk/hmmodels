@@ -16,6 +16,7 @@ SCHEMA = "hm-models/1"
 FUNCTIONS = {"text.extract", "text.label", "text.ask", "vision.describe", "vision.extract",
              "embed.text", "embed.image", "ocr"}
 CURRENCIES = {"USD", "EUR"}
+TEST_KEYS = {"provider", "id", "function", "test", "score", "jobs", "unusable", "tokens_in", "tokens_out", "seconds", "at"}
 KEYS = {"provider", "id", "functions", "price", "released", "retires_on", "replacement"}
 ID = re.compile(r"^[a-z0-9][a-z0-9._:-]*$")
 
@@ -80,6 +81,32 @@ def faults(doc: dict, version: str | None = None) -> list[str]:
             out.append(f"{prov}/{mid}: replaces itself")
         elif t.get("retires_on") and t["retires_on"] <= m["retires_on"]:
             out.append(f"{prov}/{mid}: replacement {rep} retires first")
+    return out + _test_faults(doc.get("tests", []), seen)
+
+
+def _test_faults(tests, models: dict) -> list[str]:
+    """`tests`, the results measure.py writes."""
+    if not isinstance(tests, list):
+        return ["tests is not a list"]
+    out, seen = [], set()
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0
+    for i, t in enumerate(tests):
+        if not isinstance(t, dict) or set(t) != TEST_KEYS:
+            out.append(f"tests[{i}]: keys missing or unknown")
+            continue
+        key = (t["provider"], t["id"], t["function"])
+        at = "test of " + "/".join(map(str, key))
+        m = models.get(key[:2])
+        if not m or t["function"] not in m["functions"]:
+            out.append(f"{at}: no such model and function in the file")
+        if key in seen:
+            out.append(f"{at}: listed twice")
+        seen.add(key)
+        if not all(number(t[k]) for k in ("score", "jobs", "unusable", "tokens_in", "tokens_out", "seconds")) \
+                or t["score"] > 1 or t["jobs"] < 1 or t["unusable"] > t["jobs"]:
+            out.append(f"{at}: a figure is out of range")
+        if not isinstance(t["test"], str) or not t["test"] or not _date(t["at"]):
+            out.append(f"{at}: test is a name and at is YYYY-MM-DD")
     return out
 
 

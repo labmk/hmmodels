@@ -4,7 +4,8 @@
 
 [Download the JSON feed](https://raw.githubusercontent.com/labmk/hmmodels/main/models.json)
 or review the [hm-models/1 file format](docs/reference.md). Each entry lists supported HMC
-functions, published token prices, retirement dates and recommended replacements where known.
+functions, published token prices, retirement dates and recommended replacements where known, and
+the results of a test on invented jobs.
 Unknown values are `null`.
 
 ## Connect the feed to HMC
@@ -23,7 +24,7 @@ To contribute a change, [validate the catalogue](docs/development.md) before sub
 - The feed never removes a model, and never clears a date.
 - A replacement is a recommendation. HMC keeps your own choice.
 - Prices are the base price; surcharges (long prompts, price changes ahead) are not in the file.
-- Only three providers: `openai`, `anthropic`, `gemini`.
+- Only three providers: `openai`, `anthropic`, `gemini`. Gemini models have no test results.
 
 ## Documentation
 
