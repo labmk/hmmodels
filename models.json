@@ -1,6 +1,6 @@
 {
   "schema": "hm-models/1",
-  "version": "0.03.0",
+  "version": "0.03.1",
   "models": [
     {"provider": "openai", "id": "gpt-4.1-mini", "functions": ["text.extract", "text.label", "text.ask"],
      "price": {"in": 0.40, "out": 1.60, "currency": "USD", "as_of": "2026-11-06"},
@@ -95,5 +95,21 @@
     {"provider": "openai", "id": "gpt-5.4-nano", "functions": ["text.extract", "text.label", "text.ask", "vision.describe", "vision.extract"],
      "price": {"in": 0.20, "out": 1.25, "currency": "USD", "as_of": "2026-12-22"},
      "released": null, "retires_on": null, "replacement": null}
+  ],
+  "tests": [
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.ask", "test": "f000dbd88f66", "score": 1.0, "jobs": 12, "unusable": 0, "tokens_in": 446.3, "tokens_out": 91.6, "seconds": 0.73, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-4.1-mini", "function": "text.ask", "test": "f000dbd88f66", "score": 0.5, "jobs": 12, "unusable": 0, "tokens_in": 301.8, "tokens_out": 7.6, "seconds": 0.65, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-5.4-mini", "function": "text.ask", "test": "f000dbd88f66", "score": 0.75, "jobs": 12, "unusable": 0, "tokens_in": 300.8, "tokens_out": 14.0, "seconds": 0.65, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-5.4-nano", "function": "text.ask", "test": "f000dbd88f66", "score": 0.3333, "jobs": 12, "unusable": 0, "tokens_in": 300.8, "tokens_out": 13.2, "seconds": 0.65, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "text.ask", "test": "f000dbd88f66", "score": 0.9167, "jobs": 12, "unusable": 0, "tokens_in": 300.8, "tokens_out": 54.6, "seconds": 0.88, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6.1-terra", "function": "text.ask", "test": "f000dbd88f66", "score": 1.0, "jobs": 12, "unusable": 0, "tokens_in": 300.8, "tokens_out": 40.1, "seconds": 1.35, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.extract", "test": "6125f327aac4", "score": 0.9875, "jobs": 8, "unusable": 0, "tokens_in": 721.5, "tokens_out": 1261.9, "seconds": 4.09, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "text.extract", "test": "6125f327aac4", "score": 1.0, "jobs": 8, "unusable": 0, "tokens_in": 521.5, "tokens_out": 652.0, "seconds": 4.28, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "text.label", "test": "a89b81fe534d", "score": 1.0, "jobs": 16, "unusable": 0, "tokens_in": 202.0, "tokens_out": 20.9, "seconds": 0.47, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "text.label", "test": "a89b81fe534d", "score": 1.0, "jobs": 16, "unusable": 0, "tokens_in": 128.0, "tokens_out": 31.3, "seconds": 0.97, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "vision.describe", "test": "01ffd1603e34", "score": 1.0, "jobs": 4, "unusable": 0, "tokens_in": 382.0, "tokens_out": 116.2, "seconds": 1.1, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "vision.describe", "test": "01ffd1603e34", "score": 1.0, "jobs": 4, "unusable": 0, "tokens_in": 362.0, "tokens_out": 117.0, "seconds": 1.53, "at": "2027-01-02"},
+    {"provider": "anthropic", "id": "claude-haiku-5-5", "function": "vision.extract", "test": "5011fd6b9f88", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 717.7, "tokens_out": 439.2, "seconds": 2.26, "at": "2027-01-02"},
+    {"provider": "openai", "id": "gpt-6-luna", "function": "vision.extract", "test": "5011fd6b9f88", "score": 1.0, "jobs": 6, "unusable": 0, "tokens_in": 634.3, "tokens_out": 233.8, "seconds": 2.23, "at": "2027-01-02"}
   ]
 }
