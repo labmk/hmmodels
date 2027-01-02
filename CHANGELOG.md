@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.04.0
+
+- Extraction is tested on bank, card and depot statements too, as `text.extract@finance` and `vision.extract@finance`.
+
 ## 0.03.1
 
 - Model test results of 2027-01-02.

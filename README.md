@@ -19,7 +19,7 @@ To contribute a change, [validate the catalogue](docs/development.md) before sub
 
 ## Limits
 
-- Nothing is switched by the feed alone. A retirement raises a **Needs attention** row in HMC, and
+- A function on **Automatic** in HMC follows the test results. Every other choice stays. A retirement raises a **Needs attention** row in HMC, and
   you press its button to move the apps.
 - The feed never removes a model, and never clears a date.
 - A replacement is a recommendation. HMC keeps your own choice.
