@@ -101,5 +101,13 @@ jobs:
             [ -n "$run" ] && break
             sleep 5
           done
-          gh run watch "$run" --exit-status --interval 10 > /dev/null
+          [ -n "$run" ] || { echo "no checks started for $sha"; exit 1; }
+          state=
+          for _ in $(seq 60); do        # gh run watch left with an error while the checks were still running
+            state=$(gh run view "$run" --json status,conclusion --jq '.status + " " + (.conclusion // "")')
+            [ "${state%% *}" = completed ] && break
+            sleep 10
+          done
+          echo "checks: $state"
+          [ "$state" = "completed success" ]
           gh pr merge test-results --squash --delete-branch --match-head-commit "$sha"

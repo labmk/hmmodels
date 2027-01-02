@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.04.1
+
+- The workflow waits for the checks of its own pull request and merges it.
+
 ## 0.04.0
 
 - Extraction is tested on bank, card and depot statements too, as `text.extract@finance` and `vision.extract@finance`.
