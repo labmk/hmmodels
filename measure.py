@@ -38,8 +38,9 @@ def estimate(mt, function: str, price: dict) -> float:
 
 
 def ladder(mt, version, models: list[dict], provider: str, function: str, listed: list[str]) -> list[dict]:
-    """The models to try, cheapest first and of two equal ones the newer version first."""
-    able = [m for m in models if m["provider"] == provider and function in m["functions"] and m["id"] in listed
+    """The models to try, cheapest first and of two equal ones the newer version first. function: a key of
+    HMC's EXAM, as `text.extract` or, for what some apps read, `text.extract@finance`."""
+    able = [m for m in models if m["provider"] == provider and function.partition("@")[0] in m["functions"] and m["id"] in listed
             and m["price"] and m["price"]["currency"] == "USD" and not m["retires_on"]]
     def order(m):
         v = version(provider, m["id"])

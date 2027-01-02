@@ -113,6 +113,19 @@ def test_the_written_file_keeps_its_layout_and_is_valid():
     assert len(check.faults({**doc, "tests": [row, row]})) == 1
 
 
+def test_a_second_kind_of_a_function_has_its_own_climb_and_row():
+    class Two(Mt):
+        EXAM = {"text.ask": Mt.EXAM["text.ask"], "text.ask@finance": Mt.EXAM["text.ask"]}
+    asked, out, _, _ = _walk({"mid"}, mt=Two())
+    assert asked == ["small", "mid"] * 2 and {t["function"] for t in out} == set(Two.EXAM)
+    doc = json.loads((ROOT / "models.json").read_text())
+    m = doc["models"][0]
+    row = {"provider": m["provider"], "id": m["id"], "function": m["functions"][0] + "@finance", "test": "a", "score": 1.0, "jobs": 2,
+           "unusable": 0, "tokens_in": 1, "tokens_out": 2, "seconds": 0.5, "at": "2031-01-01"}
+    assert check.faults({**doc, "tests": [row]}) == []
+    assert len(check.faults({**doc, "tests": [{**row, "function": "ocr@finance"}, {**row, "function": "text.ask@a@b"}]})) == 2
+
+
 def test_prior_results_and_the_version():
     a, b = {"provider": "p", "id": "m", "function": "f", "at": "2031-01-01"}, {"provider": "p", "id": "m", "function": "f", "at": "2031-01-02"}
     assert measure.merge([a], [b]) == [b] and measure.merge([b], [a]) == [b] and measure.merge([], [a]) == [a]

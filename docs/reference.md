@@ -27,7 +27,7 @@ Each row is the result of one model for one function, with all eleven keys:
 
 | Key | Value |
 |---|---|
-| `provider`, `id`, `function` | a model of this file and one of its functions |
+| `provider`, `id`, `function` | a model of this file and one of its functions; `text.extract@finance` is its test on bank, card and depot statements |
 | `test` | the version of the test; results of different versions are not comparable |
 | `score` | the share of facts right, 0 to 1 |
 | `jobs`, `unusable` | answers asked for, and answers that could not be used |
@@ -43,3 +43,4 @@ needed (a cheaper one of its provider passes), could not be reached, or has no p
 - It updates a price only when the feed's `as_of` is newer than the one HMC holds.
 - It records each `retires_on` as a pasted notice would.
 - It replaces the cloud test results it holds with `tests` and recommends the cheapest model that passes.
+- A function set to **Automatic** in HMC uses that model. An app that reads statements gets the one that passed `@finance`.

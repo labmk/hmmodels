@@ -18,6 +18,7 @@ FUNCTIONS = {"text.extract", "text.label", "text.ask", "vision.describe", "visio
 CURRENCIES = {"USD", "EUR"}
 TEST_KEYS = {"provider", "id", "function", "test", "score", "jobs", "unusable", "tokens_in", "tokens_out", "seconds", "at"}
 KEYS = {"provider", "id", "functions", "price", "released", "retires_on", "replacement"}
+KIND = re.compile(r"[a-z.]+(@[a-z]+)?")      # a function, and what the test reads when that is not documents
 ID = re.compile(r"^[a-z0-9][a-z0-9._:-]*$")
 
 
@@ -97,7 +98,7 @@ def _test_faults(tests, models: dict) -> list[str]:
         key = (t["provider"], t["id"], t["function"])
         at = "test of " + "/".join(map(str, key))
         m = models.get(key[:2])
-        if not m or t["function"] not in m["functions"]:
+        if not m or not KIND.fullmatch(str(t["function"])) or t["function"].partition("@")[0] not in m["functions"]:
             out.append(f"{at}: no such model and function in the file")
         if key in seen:
             out.append(f"{at}: listed twice")
