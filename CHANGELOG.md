@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.04.2
+
+- The workflow waits for the checks it started, not for the ones that need an approval.
+
 ## 0.04.1
 
 - The workflow waits for the checks of its own pull request and merges it.
